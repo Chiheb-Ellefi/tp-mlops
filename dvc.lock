@@ -1,0 +1,58 @@
+schema: '2.0'
+stages:
+  preparer:
+    cmd: python src/preparer.py
+    deps:
+    - path: src/preparer.py
+      hash: md5
+      md5: 8c4630453323b74d52116245eeef8042
+      size: 387
+    outs:
+    - path: data/vins.csv
+      hash: md5
+      md5: 90b67706c3dbf0dfe7235bc08d17a773
+      size: 12261
+  valider:
+    cmd: python src/valider.py data/vins.csv
+    deps:
+    - path: data/vins.csv
+      hash: md5
+      md5: 90b67706c3dbf0dfe7235bc08d17a773
+      size: 12261
+    - path: src/valider.py
+      hash: md5
+      md5: 8994cfe497b446ec0d2a62904c046169
+      size: 1139
+  entrainer:
+    cmd: python src/entrainer.py
+    deps:
+    - path: data/vins.csv
+      hash: md5
+      md5: 90b67706c3dbf0dfe7235bc08d17a773
+      size: 12261
+    - path: src/entrainer.py
+      hash: md5
+      md5: 940972dd83d67482b3ca890dea81c785
+      size: 2059
+    params:
+      params.yaml:
+        entrainement:
+          n_estimators:
+          - 50
+          - 100
+          - 200
+          max_depth:
+          - 3
+          - 6
+          - 10
+          test_size: 0.2
+          seed: 42
+    outs:
+    - path: metriques.json
+      hash: md5
+      md5: f01601b8e8b662433886ff4913ea3898
+      size: 74
+    - path: modeles/modele_final.pkl
+      hash: md5
+      md5: 77c2bbab117e7886080329349341a1f4
+      size: 73441

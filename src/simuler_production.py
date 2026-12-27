@@ -1,0 +1,14 @@
+"""Fabrique un lot normal et un lot avec une dérive volontaire."""
+import numpy as np
+import pandas as pd
+
+rng = np.random.default_rng(0)
+vins = pd.read_csv("data/vins.csv").drop(columns="classe")
+normal = vins.sample(120, random_state=1)
+derive = vins.sample(120, random_state=2).copy()
+derive["alcohol"] += 1.2
+derive["color_intensity"] *= 1.5
+derive["proline"] += rng.normal(0, 30, len(derive))
+normal.to_csv("data/production_normale.csv", index=False)
+derive.to_csv("data/production_derive.csv", index=False)
+print("Lots écrits : production_normale.csv, production_derive.csv")
